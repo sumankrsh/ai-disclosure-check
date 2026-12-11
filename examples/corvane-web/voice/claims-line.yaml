@@ -1,0 +1,15 @@
+# Call flow for the claims phone line (synthetic).
+flow: claims-line
+voice: en-GB-standard
+steps:
+  - id: welcome
+    say: "Thank you for calling Corvane Life claims. In a few words, tell me why you're calling today."
+  - id: identify
+    say: "Please say or key in your policy number."
+    expect: digits
+  - id: route
+    say: "Thanks. One moment while I find your claim."
+  - id: help
+    say: "I'm an automated assistant. Say 'agent' at any time to speak to a person."
+  - id: handover
+    say: "Connecting you to a claims handler now."

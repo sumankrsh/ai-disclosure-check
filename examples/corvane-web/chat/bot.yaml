@@ -1,0 +1,17 @@
+# Conversation settings for Corvane Assist (synthetic).
+bot:
+  name: Corvane Assist
+  persona_name: Ava
+  model: support-model-2026-09
+  greeting:
+    en: "Hi, I'm Ava. Ask me about your policy, a claim or a payment."
+    de: "Hallo, ich bin Ava. Fragen Sie mich zu Ihrer Police, einem Schaden oder einer Zahlung."
+  handover:
+    keyword: agent
+    message: "I'll connect you with a colleague from our claims team."
+  help_text:
+    en: "Corvane Assist is an AI assistant. It can make mistakes, so check important details."
+    de: "Corvane Assist ist ein KI-Assistent. Prüfen Sie wichtige Angaben."
+  limits:
+    max_turns: 40
+    idle_timeout_seconds: 600

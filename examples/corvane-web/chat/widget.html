@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Corvane Life - Help</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">Corvane Life</a>
+    <nav><a href="/claims">Claims</a> <a href="/policies">Policies</a> <a href="/contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <h1>How can we help?</h1>
+    <p>Most questions about your policy or a claim can be answered online, any time.</p>
+  </main>
+
+  <button class="chat-launcher" aria-controls="chat-panel">Chat with us</button>
+
+  <section id="chat-panel" class="chat-panel" hidden>
+    <div class="chat-header">
+      <h2>Corvane Assist</h2>
+      <p class="chat-notice">You're chatting with Corvane Assist, an AI assistant. A person can take over at any time.</p>
+    </div>
+    <ol class="chat-messages" aria-live="polite">
+      <li class="message bot">Hi, I'm Ava. Ask me about your policy, a claim or a payment.</li>
+    </ol>
+    <form class="chat-form">
+      <textarea name="message" placeholder="Type your question"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <p>Corvane Life is a synthetic company used for examples.</p>
+  </footer>
+</body>
+</html>

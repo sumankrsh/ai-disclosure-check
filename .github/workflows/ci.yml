@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest -q
+      - name: The example runs end to end
+        run: |
+          # The example has high findings, so check must exit 1.
+          if ai-disclosure-check check examples/corvane-web --html report.html --sarif report.sarif; then exit 1; fi
+          test -s report.html && test -s report.sarif
+          ai-disclosure-check check examples/corvane-web --fail-on never --md report.md
+          ai-disclosure-check inspect examples/corvane-web/media/generated/*
+          ai-disclosure-check rules

@@ -1,0 +1,32 @@
+# Disclosure manifest for the Corvane Life website (a synthetic insurer).
+# Every surface where people meet AI output, and where its files live.
+version: 1
+default_language: en
+surfaces:
+  - id: web-chat
+    name: Website claims and policy assistant
+    type: chatbot
+    paths: [chat/]
+    languages: [en, de, fr]
+  - id: broker-assistant
+    name: Broker portal look-up assistant
+    type: chatbot
+    paths: [broker/]
+  - id: quote-helper
+    name: Quote form helper
+    type: chatbot
+    paths: [quote/]
+    languages: [en, de]
+  - id: claims-line
+    name: Claims phone line
+    type: voicebot
+    paths: [voice/claims-line.yaml]
+  - id: marketing-media
+    name: Generated images and audio for campaigns
+    type: synthetic-media
+    paths: [media/generated/]
+  - id: newsroom
+    name: Customer news articles
+    type: published-text
+    paths: [content/news/]
+    template: layouts/news-article.html
